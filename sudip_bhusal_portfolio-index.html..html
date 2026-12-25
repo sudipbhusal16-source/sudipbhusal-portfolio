@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sudip Bhusal — IT student and tech enthusiast interested in technology and software development.">
+  <meta name="theme-color" content="#0b1020">
+  <title>Sudip Bhusal | IT Student & Tech Enthusiast</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#090e1d;--panel:rgba(255,255,255,.055);--line:rgba(255,255,255,.11);--text:#f4f6ff;--muted:#a7b0c8;--cyan:#5ce1e6;--violet:#a78bfa;--pink:#f0abfc}
+    *{box-sizing:border-box;scroll-behavior:smooth}
+    body{margin:0;background:radial-gradient(ellipse at 15% 5%,rgba(85,91,220,.23),transparent 34%),radial-gradient(ellipse at 90% 25%,rgba(33,198,207,.13),transparent 28%),var(--bg);color:var(--text);font-family:"DM Sans",sans-serif;line-height:1.65}
+    a{color:inherit;text-decoration:none}
+    .wrap{width:min(1100px,calc(100% - 40px));margin:auto}
+    header{position:sticky;top:0;z-index:10;background:rgba(9,14,29,.78);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+    nav{height:72px;display:flex;align-items:center;justify-content:space-between}
+    .brand{font:700 1.2rem "Space Grotesk";letter-spacing:-.04em}.brand span{color:var(--cyan)}
+    .navlinks{display:flex;gap:27px;color:var(--muted);font-size:.9rem}.navlinks a:hover{color:var(--cyan)}
+    .menu{display:none;background:none;border:1px solid var(--line);color:var(--text);padding:8px 11px;border-radius:10px}
+    .hero{min-height:690px;display:grid;grid-template-columns:1.25fr .75fr;align-items:center;gap:50px;padding:90px 0 100px}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;padding:8px 13px;border:1px solid rgba(92,225,230,.25);border-radius:99px;color:#baf8f5;background:rgba(92,225,230,.07);font-size:.82rem}
+    .dot{width:7px;height:7px;border-radius:50%;background:#5ce1a0;box-shadow:0 0 12px #5ce1a0}
+    h1,h2,h3{font-family:"Space Grotesk";line-height:1.12;letter-spacing:-.045em}
+    h1{font-size:clamp(3rem,7vw,5.7rem);margin:25px 0 18px}
+    .gradient{background:linear-gradient(100deg,var(--cyan),#a5a4ff 55%,var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+    .intro{font-size:1.13rem;color:var(--muted);max-width:590px}
+    .actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:32px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 19px;border-radius:12px;font-weight:700;font-size:.92rem;transition:.2s;border:1px solid var(--line)}
+    .btn.primary{background:linear-gradient(110deg,#45d6d9,#9b8cf7);color:#07101b;border:0}.btn:hover{transform:translateY(-3px)}
+    .hero-card{position:relative;padding:27px;border:1px solid var(--line);border-radius:28px;background:linear-gradient(145deg,rgba(255,255,255,.1),rgba(255,255,255,.025));box-shadow:0 30px 100px rgba(0,0,0,.28);overflow:hidden}
+    .hero-card:before{content:"";position:absolute;width:210px;height:210px;border-radius:50%;background:rgba(92,225,230,.18);filter:blur(65px);right:-70px;top:-80px}
+    .avatar{width:150px;height:175px;display:block;object-fit:cover;object-position:center 28%;border-radius:22px;border:1px solid var(--line);margin-bottom:22px;box-shadow:0 12px 35px rgba(0,0,0,.25)}
+    .card-label{color:var(--muted);font-size:.8rem;text-transform:uppercase;letter-spacing:.14em}
+    .hero-card h3{font-size:1.55rem;margin:8px 0}
+    .mini-row{display:flex;justify-content:space-between;gap:15px;padding:14px 0;border-top:1px solid var(--line);font-size:.92rem}.mini-row span:first-child{color:var(--muted)}
+    section{padding:82px 0}
+    .section-top{max-width:650px;margin-bottom:35px}
+    .kicker{color:var(--cyan);font-size:.8rem;text-transform:uppercase;letter-spacing:.18em;font-weight:700}
+    h2{font-size:clamp(2.1rem,4vw,3.2rem);margin:12px 0}
+    .section-desc{color:var(--muted);margin:0}
+    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+    .panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:25px}
+    .panel p{color:var(--muted);margin-bottom:0}
+    .skill-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+    .skill{padding:22px 12px;text-align:center;border:1px solid var(--line);background:var(--panel);border-radius:17px;transition:.2s}
+    .skill:hover{transform:translateY(-5px);border-color:rgba(92,225,230,.45)}
+    .skill .symbol{font:700 1.6rem "Space Grotesk";color:var(--cyan);margin-bottom:8px}
+    .skill strong{font-size:.93rem}
+    .project-card{display:flex;gap:20px;align-items:flex-start}
+    .project-icon{flex:0 0 52px;height:52px;display:grid;place-items:center;border-radius:15px;background:linear-gradient(135deg,rgba(92,225,230,.2),rgba(167,139,250,.2));font-size:1.35rem}
+    .project-card h3{margin:2px 0 8px;font-size:1.25rem}
+    .project-card p{margin:0;color:var(--muted)}
+    .project-note{margin-top:18px;color:var(--muted);font-size:.86rem}
+    .education{display:flex;gap:18px;align-items:flex-start}
+    .edu-mark{width:46px;height:46px;flex:0 0 46px;border-radius:14px;display:grid;place-items:center;background:rgba(167,139,250,.15);color:#c4b5fd;font-size:1.25rem}
+    .education h3{margin:1px 0 7px;font-size:1.2rem}.education p{margin:0;color:var(--muted)}
+    .contact-box{display:flex;justify-content:space-between;align-items:center;gap:30px;padding:34px;border-radius:24px;border:1px solid rgba(92,225,230,.22);background:linear-gradient(110deg,rgba(92,225,230,.10),rgba(167,139,250,.12))}
+    .contact-box h2{margin-top:0}.contact-box p{color:var(--muted);margin-bottom:0}
+    footer{padding:28px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem}
+    .foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+    .social{display:flex;gap:18px}.social a:hover{color:var(--cyan)}
+
+    .sample-area{margin-top:30px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+    .sample-card{background:rgba(8,13,27,.72);border:1px solid var(--line);border-radius:18px;padding:20px;min-width:0}
+    .sample-card h3{font-size:1.12rem;margin:0 0 8px}
+    .sample-card>p{color:var(--muted);font-size:.9rem;margin:0 0 15px}
+    .demo-window{border:1px solid var(--line);border-radius:13px;padding:16px;background:#f4f6fb;color:#182033;min-height:150px}
+    .demo-window .demo-tag{font-size:.7rem;text-transform:uppercase;letter-spacing:.12em;color:#58617b}
+    .demo-window .demo-title{font:700 1.3rem "Space Grotesk";margin:8px 0;color:#182033}
+    .demo-window .demo-copy{font-size:.82rem;color:#566078;margin:0 0 12px}
+    .demo-cta{display:inline-block;background:#5b5ce2;color:white;padding:7px 12px;border-radius:8px;font-size:.78rem;font-weight:700}
+    .profile-demo{display:flex;align-items:center;gap:13px;background:#fff;border-radius:12px;padding:13px}
+    .profile-demo-avatar{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#55dce0,#9b8cf7);color:#10172b;font-weight:700}
+    .profile-demo strong{display:block;color:#182033}.profile-demo small{color:#667085}
+    .profile-demo p{margin:6px 0 0;color:#566078;font-size:.78rem}
+    details.code-sample{margin-top:13px;border-top:1px solid var(--line);padding-top:12px}
+    details.code-sample summary{cursor:pointer;color:var(--cyan);font-size:.86rem;font-weight:700}
+    details.code-sample pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:260px;overflow:auto;background:#050914;border:1px solid var(--line);border-radius:10px;padding:13px;color:#d9e4ff;font: .76rem/1.55 Consolas,monospace}
+    @media(max-width:700px){.sample-area{grid-template-columns:1fr}}
+    @media(max-width:800px){.hero{grid-template-columns:1fr;min-height:auto;padding:75px 0}.hero-card{max-width:480px}.skill-grid{grid-template-columns:repeat(3,1fr)}}
+    @media(max-width:560px){.wrap{width:min(100% - 30px,1100px)}.navlinks{display:none;position:absolute;top:71px;left:0;right:0;padding:20px;background:#0d1427;flex-direction:column;gap:17px;border-bottom:1px solid var(--line)}.navlinks.open{display:flex}.menu{display:block}.skill-grid{grid-template-columns:repeat(2,1fr)}.about-grid{grid-template-columns:1fr}.contact-box{align-items:flex-start;flex-direction:column}.hero{padding:62px 0}.hero-card{padding:22px}section{padding:65px 0}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap"><nav>
+    <a class="brand" href="#home">SUDIP<span>.</span></a>
+    <div class="navlinks" id="navlinks">
+      <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#contact">Contact</a>
+    </div>
+    <button class="menu" id="menu" aria-label="Toggle navigation">☰</button>
+  </nav></div>
+</header>
+<main>
+  <div class="wrap">
+    <section class="hero" id="home">
+      <div>
+        <div class="eyebrow"><span class="dot"></span> Open to learning & opportunities</div>
+        <h1>Hi, I'm<br><span class="gradient">Sudip Bhusal.</span></h1>
+        <h3 style="font-size:1.35rem;margin:0 0 15px">IT Student &amp; Tech Enthusiast</h3>
+        <p class="intro">A passionate IT student interested in technology and software development. I enjoy exploring how things work and building my skills one step at a time.</p>
+        <div class="actions">
+          <a class="btn primary" href="#projects">Explore my work ↗</a>
+          <a class="btn" href="mailto:sudipbhusal16@gmail.com">Get in touch</a>
+        </div>
+      </div>
+      <aside class="hero-card">
+        <img class="avatar" src="data:image/webp;base64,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" alt="Portrait of Sudip Bhusal">
+        <div class="card-label">A little about me</div>
+        <h3>Curious mind.<br><span class="gradient">Building what's next.</span></h3>
+        <div class="mini-row"><span>Currently</span><strong>Pursuing an IT degree</strong></div>
+        <div class="mini-row"><span>Focus</span><strong>Technology &amp; Software</strong></div>
+        <div class="mini-row"><span>Education</span><strong>Studying in Nepal</strong></div>
+      </aside>
+    </section>
+
+    <section id="about">
+      <div class="section-top"><div class="kicker">01 / About me</div><h2>Learning today.<br><span class="gradient">Creating tomorrow.</span></h2><p class="section-desc">A little introduction beyond the code.</p></div>
+      <div class="about-grid">
+        <div class="panel"><h3>Who I am</h3><p>I'm Sudip, an IT student with a genuine interest in technology and software development. I'm building a strong foundation in programming and exploring the tools that turn ideas into useful digital experiences.</p></div>
+        <div class="panel"><h3>What drives me</h3><p>Curiosity, continuous learning, and solving problems. I'm always looking to improve my technical knowledge, take on new challenges, and grow as a developer.</p></div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="section-top"><div class="kicker">02 / Technical skills</div><h2>Tools I'm <span class="gradient">learning with.</span></h2><p class="section-desc">My current programming and web-development toolkit.</p></div>
+      <div class="skill-grid">
+        <div class="skill"><div class="symbol">5</div><strong>HTML</strong></div>
+        <div class="skill"><div class="symbol">✳</div><strong>CSS</strong></div>
+        <div class="skill"><div class="symbol">JS</div><strong>JavaScript</strong></div>
+        <div class="skill"><div class="symbol">Py</div><strong>Python</strong></div>
+        <div class="skill"><div class="symbol">C</div><strong>C</strong></div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="section-top"><div class="kicker">03 / Projects</div><h2>Work in <span class="gradient">progress.</span></h2><p class="section-desc">A selection of my portfolio work and practical projects as I continue developing my skills.</p></div>
+      <div class="about-grid">
+        <div class="panel project-card">
+          <div class="project-icon">⌘</div>
+          <div><h3>Personal Portfolio Website</h3><p>A responsive website introducing my background, technical interests, skills, and contact information.</p><div class="project-note">Completed · HTML, CSS &amp; JavaScript</div></div>
+        </div>
+        <div class="panel project-card">
+          <div class="project-icon">▤</div>
+          <div><h3>Responsive Product Landing Page</h3><p>A sample web page for a product or service, featuring a hero section, feature highlights, and a contact call-to-action.</p><div class="project-note">HTML &amp; CSS · Practice project</div></div>
+        </div>
+        <div class="panel project-card">
+          <div class="project-icon">▦</div>
+          <div><h3>Personal Profile Card</h3><p>A clean profile component with a photo, short introduction, social links, and responsive styling for different screen sizes.</p><div class="project-note">HTML &amp; CSS · Practice project</div></div>
+        </div>
+        <div class="panel project-card">
+          <div class="project-icon">✓</div>
+          <div><h3>To-Do List Application</h3><p>A planned practice app for adding, completing, and deleting daily tasks, with a simple and clean interface.</p><div class="project-note">Planned learning project · HTML, CSS &amp; JavaScript</div></div>
+        </div>
+        <div class="panel project-card">
+          <div class="project-icon">C</div>
+          <div><h3>Menu-Driven Calculator</h3><p>A console-based calculator that lets users choose arithmetic operations and enter numbers to calculate results.</p><div class="project-note">C programming · Practice project</div></div>
+        </div>
+        <div class="panel project-card">
+          <div class="project-icon">01</div>
+          <div><h3>Student Marks &amp; Grade System</h3><p>A beginner C program to input student marks, calculate totals and percentages, and display a grade.</p><div class="project-note">C programming · Practice project</div></div>
+        </div>
+        <div class="panel project-card">
+          <div class="project-icon">∑</div>
+          <div><h3>Student Grade Calculator</h3><p>A planned beginner-friendly program to calculate totals, percentages, and grade results from entered marks.</p><div class="project-note">Planned learning project · Python</div></div>
+        </div>
+      </div>
+      <div class="section-top" style="margin:38px 0 18px"><div class="kicker">Project samples</div><h2>Small demos &amp; <span class="gradient">code examples.</span></h2><p class="section-desc">Preview what these beginner projects could look like and expand the code samples.</p></div>
+      <div class="sample-area">
+        <article class="sample-card">
+          <h3>01. Product landing page</h3>
+          <p>HTML &amp; CSS sample · A simple product introduction layout.</p>
+          <div class="demo-window">
+            <div class="demo-tag">New collection</div>
+            <div class="demo-title">Make ideas happen.</div>
+            <p class="demo-copy">A clean landing-page hero with a short message and a clear action.</p>
+            <span class="demo-cta">Explore now ↗</span>
+          </div>
+          <details class="code-sample"><summary>View HTML sample</summary><pre><code>&lt;section class="hero"&gt;
+  &lt;p&gt;New collection&lt;/p&gt;
+  &lt;h1&gt;Make ideas happen.&lt;/h1&gt;
+  &lt;p&gt;A simple product introduction.&lt;/p&gt;
+  &lt;a href="#features"&gt;Explore now&lt;/a&gt;
+&lt;/section&gt;</code></pre></details>
+          <details class="code-sample"><summary>View CSS sample</summary><pre><code>.hero {
+  padding: 3rem;
+  border-radius: 16px;
+  background: linear-gradient(120deg,
+    #dffbfa, #eee8ff);
+  color: #182033;
+}
+.hero a {
+  display: inline-block;
+  padding: 10px 16px;
+  background: #5b5ce2;
+  color: white;
+  border-radius: 8px;
+}</code></pre></details>
+        </article>
+        <article class="sample-card">
+          <h3>02. Personal profile card</h3>
+          <p>HTML &amp; CSS sample · A compact introduction card.</p>
+          <div class="demo-window">
+            <div class="profile-demo">
+              <div class="profile-demo-avatar">SB</div>
+              <div><strong>Sudip Bhusal</strong><small>IT Student &amp; Tech Enthusiast</small><p>Learning, building and exploring technology.</p></div>
+            </div>
+          </div>
+          <details class="code-sample"><summary>View HTML sample</summary><pre><code>&lt;div class="profile-card"&gt;
+  &lt;div class="avatar"&gt;SB&lt;/div&gt;
+  &lt;h2&gt;Sudip Bhusal&lt;/h2&gt;
+  &lt;p&gt;IT Student &amp;amp; Tech Enthusiast&lt;/p&gt;
+&lt;/div&gt;</code></pre></details>
+          <details class="code-sample"><summary>View CSS sample</summary><pre><code>.profile-card {
+  max-width: 320px;
+  padding: 24px;
+  text-align: center;
+  border-radius: 18px;
+  background: white;
+  box-shadow: 0 8px 28px #0002;
+}
+.avatar {
+  width: 64px;
+  height: 64px;
+  margin: auto;
+  border-radius: 50%;
+  background: #a78bfa;
+}</code></pre></details>
+        </article>
+        <article class="sample-card">
+          <h3>03. C menu-driven calculator</h3>
+          <p>C sample · Choose an operation and calculate two numbers.</p>
+          <details class="code-sample" open><summary>View C source code</summary><pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    int choice;
+    float a, b;
+
+    printf("1. Add  2. Subtract\\n");
+    printf("3. Multiply  4. Divide\\n");
+    printf("Choose an option: ");
+    scanf("%d", &amp;choice);
+
+    printf("Enter two numbers: ");
+    scanf("%f %f", &amp;a, &amp;b);
+
+    switch (choice) {
+        case 1: printf("Result = %.2f\\n", a + b); break;
+        case 2: printf("Result = %.2f\\n", a - b); break;
+        case 3: printf("Result = %.2f\\n", a * b); break;
+        case 4:
+            if (b != 0)
+                printf("Result = %.2f\\n", a / b);
+            else
+                printf("Cannot divide by zero.\\n");
+            break;
+        default: printf("Invalid choice.\\n");
+    }
+    return 0;
+}</code></pre></details>
+        </article>
+        <article class="sample-card">
+          <h3>04. C student grade calculator</h3>
+          <p>C sample · Calculate total, percentage and a basic grade.</p>
+          <details class="code-sample" open><summary>View C source code</summary><pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    float m1, m2, m3, total, percent;
+
+    printf("Enter marks for 3 subjects: ");
+    scanf("%f %f %f", &amp;m1, &amp;m2, &amp;m3);
+
+    total = m1 + m2 + m3;
+    percent = total / 3;
+
+    printf("Total: %.2f / 300\\n", total);
+    printf("Percentage: %.2f%%\\n", percent);
+
+    if (percent &gt;= 80)
+        printf("Grade: A\\n");
+    else if (percent &gt;= 60)
+        printf("Grade: B\\n");
+    else if (percent &gt;= 40)
+        printf("Grade: C\\n");
+    else
+        printf("Grade: Needs improvement\\n");
+
+    return 0;
+}</code></pre></details>
+          <p class="project-note">Sample grading bands are illustrative; adjust them to match your institution's grading rules.</p>
+        </article>
+      </div>
+      <p class="project-note">These are starter examples for learning and practice. Build, test, and customize them before presenting them as completed projects. Visit my GitHub for published repositories.</p>
+    </section>
+
+    <section id="education">
+      <div class="section-top"><div class="kicker">04 / Education</div><h2>My learning <span class="gradient">journey.</span></h2></div>
+      <div class="panel education">
+        <div class="edu-mark">⌂</div>
+        <div><h3>IT Degree</h3><p>Currently pursuing · Nepal</p></div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="contact-box">
+        <div><div class="kicker">05 / Contact</div><h2>Let's connect.</h2><p>Have an idea, opportunity, or just want to talk tech? Feel free to reach out.</p></div>
+        <a class="btn primary" href="mailto:sudipbhusal16@gmail.com">Email me ↗</a>
+      </div>
+    </section>
+  </div>
+</main>
+<footer><div class="wrap foot"><span>© <span id="year"></span> Sudip Bhusal. Built with curiosity.</span><div class="social"><a href="https://github.com/sudipbhusal16-source" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="mailto:sudipbhusal16@gmail.com">Email ↗</a></div></div></footer>
+<script>
+  const menu = document.getElementById('menu');
+  const links = document.getElementById('navlinks');
+  menu.addEventListener('click', () => links.classList.toggle('open'));
+  links.querySelectorAll('a').forEach(link => link.addEventListener('click', () => links.classList.remove('open')));
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
